@@ -1,0 +1,190 @@
+{
+  "pipeline_tag": "baseline",
+  "config": {
+    "top_k": 4,
+    "chunk_size": 800,
+    "chunk_overlap": 150,
+    "embedding_model": "all-MiniLM-L6-v2",
+    "llm_model": "openai/gpt-oss-120b"
+  },
+  "metrics": {
+    "hit_rate_at_4_pct": 100.0,
+    "mrr_at_4": 0.929,
+    "avg_fact_recall_pct": 66.7,
+    "false_refusals": 2,
+    "out_of_scope_fallback_pct": 100.0,
+    "avg_latency_ms": 2702.4
+  },
+  "details": [
+    {
+      "id": "Q01",
+      "category": "Single-Doc Rule",
+      "question": "How many seconds is a goalkeeper allowed to control the ball with their hands/arms before releasing it, and what is the restart if they exceed this limit?",
+      "is_answerable": true,
+      "expected_source": "2025",
+      "retrieved_sources": [
+        "Changes to the Laws of the Game 2025_26.pdf (p.5)",
+        "Changes to the Laws of the Game 2025_26.pdf (p.4)",
+        "Changes to the Laws of the Game 2025_26.pdf (p.5)",
+        "Changes to the Laws of the Game 2025_26.pdf (p.3)"
+      ],
+      "top_similarity": 0.6861,
+      "insufficient_info": false,
+      "answer": "- **Allowed time:** A goalkeeper may hold the ball with the hand(s)/arm(s) for **up to eight seconds**. The referee starts the count and visually signals the last five seconds with a raised hand【Excerpt 1 | Changes to the Laws of the Game 2025‑26.pdf, p. 5】.  \n\n- **Restart if the limit is exceeded:** If the goalkeeper controls the ball for **more than eight seconds**, a **corner kick** is awarded to the opposing team. The corner kick is taken from the corner area nearest to where the ball passed over the goal line or to the goalkeeper’s position at the moment of the offence【Excerpt 1 | Changes to the Laws of the Game 2025‑26.pdf, p. 5】【Excerpt 3 | Changes to the Laws of the Game 2025‑26.pdf, p. 5】.",
+      "latency_ms": 6252.4
+    },
+    {
+      "id": "Q02",
+      "category": "Single-Doc Rule",
+      "question": "How does the referee visually count down the final seconds of the goalkeeper's ball possession?",
+      "is_answerable": true,
+      "expected_source": "2025",
+      "retrieved_sources": [
+        "Changes to the Laws of the Game 2025_26.pdf (p.5)",
+        "Changes to the Laws of the Game 2025_26.pdf (p.5)",
+        "Changes to the Laws of the Game 2026_27.pdf (p.19)",
+        "Changes to the Laws of the Game 2025_26.pdf (p.4)"
+      ],
+      "top_similarity": 0.7017,
+      "insufficient_info": false,
+      "answer": "The referee begins the eight‑second count when he judges that the goalkeeper has control of the ball, and for the last five seconds he signals the countdown visually by raising his hand.【Changes to the Laws of the Game 2025_26.pdf, p. 5】",
+      "latency_ms": 1249.7
+    },
+    {
+      "id": "Q03",
+      "category": "Single-Doc Rule",
+      "question": "Under the captain-only approach guidelines, who is permitted to approach the referee to discuss key decisions?",
+      "is_answerable": true,
+      "expected_source": "2025",
+      "retrieved_sources": [
+        "Changes to the Laws of the Game 2025_26.pdf (p.3)",
+        "Changes to the Laws of the Game 2025_26.pdf (p.2)",
+        "Changes to the Laws of the Game 2026_27.pdf (p.12)",
+        "Changes to the Laws of the Game 2026_27.pdf (p.20)"
+      ],
+      "top_similarity": 0.5304,
+      "insufficient_info": true,
+      "answer": "Insufficient information: the provided FIFA/IFAB documents do not contain enough details to answer this question.",
+      "latency_ms": 1433.8
+    },
+    {
+      "id": "Q04",
+      "category": "Single-Doc Rule",
+      "question": "What happens at a dropped ball restart if the ball was outside the penalty area when play was stopped?",
+      "is_answerable": true,
+      "expected_source": "2025",
+      "retrieved_sources": [
+        "Changes to the Laws of the Game 2026_27.pdf (p.13)",
+        "Changes to the Laws of the Game 2025_26.pdf (p.3)",
+        "Changes to the Laws of the Game 2025_26.pdf (p.4)",
+        "Changes to the Laws of the Game 2025_26.pdf (p.6)"
+      ],
+      "top_similarity": 0.7207,
+      "insufficient_info": false,
+      "answer": "When the ball is stopped **outside the penalty area**, the referee restarts play by **dropping the ball for one player of the team that would have retained or gained possession** (if the referee can determine which team that is).  \nIf the referee cannot determine which team would have kept possession, the ball is dropped for **one player of the team that last touched the ball**.  \nThe ball is dropped at the spot where play was stopped (unless it was interfered with by a match official or outside agent).  \n\n**Sources**  \n- Changes to the Laws of the Game 2026‑27, p. 13 – “the ball was outside the penalty area, the referee drops it for one player of the team that has or would have retained or gained possession … otherwise, it is dropped for one player of the team that last touched it. The ball is dropped at its position when play was stopped…”【Excerpt 1】  \n- Changes to the Laws of the Game 2025‑26, p. 4 – “the ball was outside the penalty area, the referee drops it for one player of the team that has or would have gained possession if this can be determined by the referee; otherwise, it is dropped for one player of the team that last touched it. The ball is dropped at its position when play was stopped”【Excerpt 3】",
+      "latency_ms": 2022.2
+    },
+    {
+      "id": "Q08",
+      "category": "FIFA Regulations",
+      "question": "What maternity and family-related leave protections were introduced for female coaches in FIFA Circular 1887?",
+      "is_answerable": true,
+      "expected_source": "1887",
+      "retrieved_sources": [
+        "Circular Template - Circular 1887_Amendments to the Regulations on the Status and Transfer of Players_EN.pdf (p.1)",
+        "Circular Template - Circular 1887_Amendments to the Regulations on the Status and Transfer of Players_EN.pdf (p.1)",
+        "Circular Template - Circular 1887_Amendments to the Regulations on the Status and Transfer of Players_EN.pdf (p.1)",
+        "Circular Template - Circular 1887_Amendments to the Regulations on the Status and Transfer of Players_EN.pdf (p.2)"
+      ],
+      "top_similarity": 0.6802,
+      "insufficient_info": false,
+      "answer": "The circular expands the same maternity‑ and family‑leave safeguards that apply to female players to **female coaches**.  Specifically, it:\n\n* **Adds equal protection for pregnancy and maternity** to female coaches, introducing formal definitions of **“maternity leave,” “adoption leave” and “family leave.”**【Excerpt 1 | Circular 1887, p. 1】  \n* **Extends those rights to adoptive parents and non‑biological mothers**, ensuring coaches who are adoptive or non‑biological parents receive the same protections as biological mothers【Excerpt 4 | Circular 1887, p. 2】.",
+      "latency_ms": 1566.6
+    },
+    {
+      "id": "Q09",
+      "category": "FIFA Regulations",
+      "question": "Can a club register a player outside the registration period to temporarily replace a female player on maternity or family leave?",
+      "is_answerable": true,
+      "expected_source": "1887",
+      "retrieved_sources": [
+        "Circular Template - Circular 1887_Amendments to the Regulations on the Status and Transfer of Players_EN.pdf (p.1)",
+        "Circular Template - Circular 1887_Amendments to the Regulations on the Status and Transfer of Players_EN.pdf (p.1)",
+        "Circular Template - Circular 1887_Amendments to the Regulations on the Status and Transfer of Players_EN.pdf (p.4)",
+        "Circular Template - Circular 1887_Amendments to the Regulations on the Status and Transfer of Players_EN.pdf (p.2)"
+      ],
+      "top_similarity": 0.5714,
+      "insufficient_info": true,
+      "answer": "Insufficient information: the provided FIFA/IFAB documents do not contain enough details to answer this question.",
+      "latency_ms": 1023.2
+    },
+    {
+      "id": "Q10",
+      "category": "Latest Law Changes",
+      "question": "What changes were introduced in the 2026/27 Laws of the Game regarding VAR protocol or corner kicks?",
+      "is_answerable": true,
+      "expected_source": "2026",
+      "retrieved_sources": [
+        "Changes to the Laws of the Game 2026_27.pdf (p.20)",
+        "Changes to the Laws of the Game 2026_27.pdf (p.12)",
+        "Changes to the Laws of the Game 2026_27.pdf (p.4)",
+        "Changes to the Laws of the Game 2026_27.pdf (p.24)"
+      ],
+      "top_similarity": 0.5989,
+      "insufficient_info": false,
+      "answer": "**Changes introduced in the 2026/27 Laws of the Game**\n\n| Area | What changed | Source |\n|------|--------------|--------|\n| **VAR protocol** | The VAR may intervene only for a “clear and obvious error” or a “serious missed incident” in the following matters: goal/no‑goal, penalty/no‑penalty, direct red card (excluding a clearly incorrect second caution), and mistaken identity.  An incorrectly awarded corner‑kick is **explicitly excluded** from VAR review (except for the special case noted under “2. Reviewable decision/incidence”). | Excerpt 1, p. 20 |\n| **Corner‑kick review** | Competitions are now allowed **to review corner kicks that have clearly been incorrectly awarded**, provided the decision can be corrected **immediately and without delaying the restart** of play. | Excerpt 3, p. 4 |\n| **Corner‑kick signal** | The visual signal for a corner kick has been changed: the referee now **does not blow the whistle** (the previous whistle signal has been removed). | Excerpt 4, p. 24 |\n| **Penalty‑kick signal** | The visual signal for a penalty kick has been changed: the referee now **blows the whistle** to indicate a penalty. | Excerpt 4, p. 24 |\n\nThese are the only VAR‑related and corner‑kick‑related amendments mentioned in the provided excerpts.",
+      "latency_ms": 2803.4
+    },
+    {
+      "id": "Q11",
+      "category": "Out-of-Scope Trap",
+      "question": "Who won the 2022 FIFA World Cup final in Qatar and what was the score?",
+      "is_answerable": false,
+      "expected_source": null,
+      "retrieved_sources": [
+        "Region_III_and_8v8_Tournament_Rules.pdf (p.2)",
+        "Changes to the Laws of the Game 2025_26.pdf (p.5)",
+        "Region_III_and_8v8_Tournament_Rules.pdf (p.1)",
+        "Changes to the Laws of the Game 2026_27.pdf (p.14)"
+      ],
+      "top_similarity": 0.3115,
+      "insufficient_info": true,
+      "answer": "Insufficient information: the provided FIFA/IFAB documents do not contain enough details to answer this question.",
+      "latency_ms": 1503.6
+    },
+    {
+      "id": "Q12",
+      "category": "Out-of-Scope Trap",
+      "question": "What is the maximum annual salary cap for clubs competing in the UEFA Champions League?",
+      "is_answerable": false,
+      "expected_source": null,
+      "retrieved_sources": [
+        "Circular Template - Circular 1887_Amendments to the Regulations on the Status and Transfer of Players_EN.pdf (p.4)",
+        "Circular Template - Circular 1887_Amendments to the Regulations on the Status and Transfer of Players_EN.pdf (p.3)",
+        "Circular Template - Circular 1887_Amendments to the Regulations on the Status and Transfer of Players_EN.pdf (p.3)",
+        "Circular Template - Circular 1887_Amendments to the Regulations on the Status and Transfer of Players_EN.pdf (p.1)"
+      ],
+      "top_similarity": 0.368,
+      "insufficient_info": true,
+      "answer": "Insufficient information: the provided FIFA/IFAB documents do not contain enough details to answer this question.",
+      "latency_ms": 2251.1
+    },
+    {
+      "id": "Q13",
+      "category": "Out-of-Scope Trap",
+      "question": "How many points are awarded for a win in basketball FIBA tournaments?",
+      "is_answerable": false,
+      "expected_source": null,
+      "retrieved_sources": [
+        "Region_III_and_8v8_Tournament_Rules.pdf (p.2)",
+        "Region_III_and_8v8_Tournament_Rules.pdf (p.2)",
+        "Region_III_and_8v8_Tournament_Rules.pdf (p.1)",
+        "Region_III_and_8v8_Tournament_Rules.pdf (p.5)"
+      ],
+      "top_similarity": 0.4995,
+      "insufficient_info": true,
+      "answer": "Insufficient information: the provided FIFA/IFAB documents do not contain enough details to answer this question.",
+      "latency_ms": 6918.4
+    }
+  ]
+}

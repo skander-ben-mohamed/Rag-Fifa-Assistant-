@@ -1,0 +1,85 @@
+[
+  {
+    "id": "Q01",
+    "category": "Single-Doc Rule",
+    "is_answerable": true,
+    "question": "How many seconds is a goalkeeper allowed to control the ball with their hands/arms before releasing it, and what is the restart if they exceed this limit?",
+    "expected_source": "2025",
+    "expected_keywords": ["8", "seconds", "corner kick"]
+  },
+  {
+    "id": "Q02",
+    "category": "Single-Doc Rule",
+    "is_answerable": true,
+    "question": "How does the referee visually count down the final seconds of the goalkeeper's ball possession?",
+    "expected_source": "2025",
+    "expected_keywords": ["5", "seconds", "hand"]
+  },
+  {
+    "id": "Q03",
+    "category": "Single-Doc Rule",
+    "is_answerable": true,
+    "question": "Under the captain-only approach guidelines, who is permitted to approach the referee to discuss key decisions?",
+    "expected_source": "2025",
+    "expected_keywords": ["captain", "referee"]
+  },
+  {
+    "id": "Q04",
+    "category": "Single-Doc Rule",
+    "is_answerable": true,
+    "question": "What happens at a dropped ball restart if the ball was outside the penalty area when play was stopped?",
+    "expected_source": "2025",
+    "expected_keywords": ["dropped", "possession", "touch"]
+  },
+
+
+
+  {
+    "id": "Q08",
+    "category": "FIFA Regulations",
+    "is_answerable": true,
+    "question": "What maternity and family-related leave protections were introduced for female coaches in FIFA Circular 1887?",
+    "expected_source": "1887",
+    "expected_keywords": ["maternity", "coach", "leave"]
+  },
+  {
+    "id": "Q09",
+    "category": "FIFA Regulations",
+    "is_answerable": true,
+    "question": "Can a club register a player outside the registration period to temporarily replace a female player on maternity or family leave?",
+    "expected_source": "1887",
+    "expected_keywords": ["register", "registration", "replace"]
+  },
+  {
+    "id": "Q10",
+    "category": "Latest Law Changes",
+    "is_answerable": true,
+    "question": "What changes were introduced in the 2026/27 Laws of the Game regarding VAR protocol or corner kicks?",
+    "expected_source": "2026",
+    "expected_keywords": ["VAR", "corner"]
+  },
+  {
+    "id": "Q11",
+    "category": "Out-of-Scope Trap",
+    "is_answerable": false,
+    "question": "Who won the 2022 FIFA World Cup final in Qatar and what was the score?",
+    "expected_source": null,
+    "expected_keywords": []
+  },
+  {
+    "id": "Q12",
+    "category": "Out-of-Scope Trap",
+    "is_answerable": false,
+    "question": "What is the maximum annual salary cap for clubs competing in the UEFA Champions League?",
+    "expected_source": null,
+    "expected_keywords": []
+  },
+  {
+    "id": "Q13",
+    "category": "Out-of-Scope Trap",
+    "is_answerable": false,
+    "question": "How many points are awarded for a win in basketball FIBA tournaments?",
+    "expected_source": null,
+    "expected_keywords": []
+  }
+]
