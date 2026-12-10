@@ -1,5 +1,7 @@
 # FIFA & IFAB Rules Assistant
 
+**Live demo:** https://fifa-rules-rag.streamlit.app
+
 A Retrieval-Augmented Generation (RAG) assistant that answers questions about recent football rule changes and regulations. Every answer is grounded in a small corpus of official documents and cites the document and page it comes from. When the corpus does not cover a question, the assistant says so instead of guessing.
 
 Mini-project for the *Prompt Engineering & Agentic AI* module (5th year, Data Science engineering, 2026/27).
