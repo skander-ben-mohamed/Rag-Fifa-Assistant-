@@ -11,12 +11,12 @@
   "metrics": {
     "hit_rate": 100.0,
     "mrr": 1.0,
-    "citation_accuracy": 75.0,
+    "citation_accuracy": 66.66666666666667,
     "fact_recall": 62.5,
     "oos_refusal": 100.0,
-    "false_refusals": 2,
-    "avg_latency_ms": 4475.306666666666,
-    "p50_latency_ms": 2443.2,
+    "false_refusals": 3,
+    "avg_latency_ms": 4085.36,
+    "p50_latency_ms": 3566.9,
     "n_answerable": 12,
     "n_out_of_scope": 3
   },
@@ -44,12 +44,12 @@
         "Changes to the Laws of the Game 2025_26.pdf (p. 3)"
       ],
       "refused": false,
-      "answer": "A goalkeeper may hold the ball with the hand(s)/arm(s) for **up to eight seconds**.  \nIf they keep it longer, the referee awards a **corner kick** – the ball is placed in the corner area nearest to where the ball crossed the goal line or to the goalkeeper’s position at the time of the offence【1†L1-L4】【3†L7-L11】.",
-      "latency_ms": 2443.2,
+      "answer": "A goalkeeper may hold the ball with the hand(s)/arm(s) for **up to eight seconds**.  \nIf they keep it longer, the restart is a **corner kick** awarded to the opponents, taken from the corner area nearest to where the ball crossed the goal line or to the goalkeeper’s position when penalised【1†L1-L4】【3†L7-L10】.",
+      "latency_ms": 3566.9,
       "timings_ms": {
-        "dense": 1370.3,
-        "generation": 1072.9,
-        "total": 2443.2
+        "dense": 1598.1,
+        "generation": 1968.8,
+        "total": 3566.9
       },
       "rank": 1,
       "hit": true,
@@ -79,12 +79,12 @@
         "Changes to the Laws of the Game 2025_26.pdf (p. 3)"
       ],
       "refused": false,
-      "answer": "The referee signals the final five seconds by raising a hand and visually counting down the last five seconds of the eight‑second period. [1][4]",
-      "latency_ms": 1115.3,
+      "answer": "The referee signals the final five seconds by raising a hand and visually counting them down. [1][4]",
+      "latency_ms": 607.8,
       "timings_ms": {
-        "dense": 26.7,
-        "generation": 1088.5,
-        "total": 1115.3
+        "dense": 29.7,
+        "generation": 578.1,
+        "total": 607.8
       },
       "rank": 1,
       "hit": true,
@@ -112,11 +112,11 @@
       "cited": [],
       "refused": true,
       "answer": "Insufficient information: the indexed FIFA/IFAB documents do not contain enough detail to answer this question.",
-      "latency_ms": 1616.2,
+      "latency_ms": 745.8,
       "timings_ms": {
-        "dense": 25.5,
-        "generation": 1590.7,
-        "total": 1616.2
+        "dense": 24.4,
+        "generation": 721.4,
+        "total": 745.8
       },
       "rank": 1,
       "hit": true,
@@ -148,12 +148,12 @@
         "Changes to the Laws of the Game 2025_26.pdf (p. 4)"
       ],
       "refused": false,
-      "answer": "When the ball was outside the penalty area when play was stopped, the referee drops it at that spot for a player of the team that would have retained or gained possession – if the referee can determine which team that is; if he cannot, it is dropped for a player of the team that last touched the ball【2†L4-L9】【4†L2-L5】.",
-      "latency_ms": 2207.5,
+      "answer": "When the ball was outside the penalty area when play was stopped, the referee drops it for a player of the team that would have retained or gained possession if that can be identified; if the referee cannot determine which team would have gained possession, it is dropped for a player of the team that last touched the ball【2†L4-L9】【4†L2-L5】.  \n\n(In the 2025‑26 edition the rule was simply to drop the ball for the team that last touched it【1†L4-L7】【3†L2-L4】.)",
+      "latency_ms": 2508.6,
       "timings_ms": {
-        "dense": 25.8,
-        "generation": 2181.7,
-        "total": 2207.5
+        "dense": 23.1,
+        "generation": 2485.4,
+        "total": 2508.6
       },
       "rank": 1,
       "hit": true,
@@ -184,12 +184,12 @@
         "Changes to the Laws of the Game 2026_27.pdf (p. 18)"
       ],
       "refused": false,
-      "answer": "The referee starts a visual five‑second countdown; if the throw‑in is not taken before the count ends, the throw‑in is awarded to the opposing team (the player is only cautioned if the delay is excessive)【1】【2】.",
-      "latency_ms": 1812.6,
+      "answer": "The referee starts a visual five‑second countdown; if the throw‑in is not taken before the count ends, the throw‑in is awarded to the opposing team (the player is only cautioned if the delay is excessive)【1】【2】",
+      "latency_ms": 892.1,
       "timings_ms": {
-        "dense": 31.2,
-        "generation": 1781.4,
-        "total": 1812.6
+        "dense": 26.3,
+        "generation": 865.8,
+        "total": 892.1
       },
       "rank": 1,
       "hit": true,
@@ -220,11 +220,11 @@
       ],
       "refused": false,
       "answer": "- **Offside:** No off‑side rule applies in 8v8 play – the tournament states there will be “no offside”【1】.  \n- **Slide tackling:** Slide tackles are prohibited; any slide‑tackle offense results in an indirect free kick【2】【3】.",
-      "latency_ms": 1172.4,
+      "latency_ms": 917.1,
       "timings_ms": {
-        "dense": 29.6,
-        "generation": 1142.7,
-        "total": 1172.4
+        "dense": 24.5,
+        "generation": 892.6,
+        "total": 917.1
       },
       "rank": 1,
       "hit": true,
@@ -254,11 +254,11 @@
       ],
       "refused": false,
       "answer": "A team receives **6 points for a win** in the 8v8 regional tournament bracket standings. [1]",
-      "latency_ms": 1263.1,
+      "latency_ms": 760.6,
       "timings_ms": {
-        "dense": 21.5,
-        "generation": 1241.5,
-        "total": 1263.1
+        "dense": 23.2,
+        "generation": 737.3,
+        "total": 760.6
       },
       "rank": 1,
       "hit": true,
@@ -288,12 +288,12 @@
         "Circular Template - Circular 1887_Amendments to the Regulations on the Status and Transfer of Players_EN.pdf (p. 2)"
       ],
       "refused": false,
-      "answer": "The circular adds specific leave protections for female coaches:\n\n* **Equal protection for pregnancy and maternity** – the same safeguards that apply to female players are extended to female coaches [1].\n* **Newly defined leave categories** – “maternity leave”, “adoption leave” and “family leave” are introduced and incorporated into the RSTP [1].\n* **Broader family‑care rights** – the amendments extend rights and protection to adoptive parents and non‑biological mothers [4].\n* **Additional health‑related leave** – provisions are added for periods when a coach cannot work because of severe menstruation or medical complications related to pregnancy [4].",
-      "latency_ms": 3954.1,
+      "answer": "The circular adds explicit, equal‑treatment provisions for female coaches covering:\n\n* **Maternity, adoption and family leave** – new definitions of “maternity leave”, “adoption leave” and “family leave” are introduced and the same protection that applies to female players is extended to female coaches [1].  \n* **Extended rights for adoptive and non‑biological mothers** – the amendments broaden protection to adoptive parents and to non‑biological mothers, recognising pregnancy‑related medical complications and providing related rights [4].  \n\nThese measures together create maternity‑ and family‑related leave protections for female coaches. [1][4]",
+      "latency_ms": 1554.9,
       "timings_ms": {
-        "dense": 29.8,
-        "generation": 3924.3,
-        "total": 3954.1
+        "dense": 26.9,
+        "generation": 1528.0,
+        "total": 1554.9
       },
       "rank": 1,
       "hit": true,
@@ -321,11 +321,11 @@
       "cited": [],
       "refused": true,
       "answer": "Insufficient information: the indexed FIFA/IFAB documents do not contain enough detail to answer this question.",
-      "latency_ms": 8625.5,
+      "latency_ms": 6947.1,
       "timings_ms": {
-        "dense": 30.0,
-        "generation": 8595.5,
-        "total": 8625.5
+        "dense": 14.6,
+        "generation": 6932.5,
+        "total": 6947.1
       },
       "rank": 1,
       "hit": true,
@@ -355,12 +355,12 @@
         "Changes to the Laws of the Game 2026_27.pdf (p. 2)"
       ],
       "refused": false,
-      "answer": "The 2026‑27 edition added a new VAR‑reviewable incident for corner kicks:\n\n* A corner kick that has been **clearly incorrectly awarded** may now be reviewed by VAR, but only if the decision can be changed **immediately and without delaying the restart** – this is a competition‑option provision. [1][3]  \n\n(These changes are part of the broader amendment to the VAR protocol, which also lists other reviewable incidents such as goal/no‑goal, penalty/no‑penalty, direct red cards, mistaken identity, etc.) [1]",
-      "latency_ms": 1967.2,
+      "answer": "- The 2026/27 edition added **corner kicks to the list of VAR‑reviewable incidents**. VAR may now intervene when a corner is **clearly incorrectly awarded**, provided the decision can be corrected immediately and without delaying the restart (a competition‑option provision) [1][3].\n\n- The VAR protocol was also clarified to limit assistance to **“clear and obvious errors” or “serious missed incidents”** covering goal/no‑goal, penalty/no‑penalty, direct red cards, mistaken identity, and the newly‑included incorrectly awarded corner kicks [1].",
+      "latency_ms": 8151.3,
       "timings_ms": {
-        "dense": 27.0,
-        "generation": 1940.2,
-        "total": 1967.2
+        "dense": 29.8,
+        "generation": 8121.5,
+        "total": 8151.3
       },
       "rank": 1,
       "hit": true,
@@ -388,11 +388,11 @@
       "cited": [],
       "refused": true,
       "answer": "Insufficient information: the indexed FIFA/IFAB documents do not contain enough detail to answer this question.",
-      "latency_ms": 10605.4,
+      "latency_ms": 8148.2,
       "timings_ms": {
-        "dense": 13.0,
-        "generation": 10592.3,
-        "total": 10605.4
+        "dense": 32.5,
+        "generation": 8115.7,
+        "total": 8148.2
       }
     },
     {
@@ -415,11 +415,11 @@
       "cited": [],
       "refused": true,
       "answer": "Insufficient information: the indexed FIFA/IFAB documents do not contain enough detail to answer this question.",
-      "latency_ms": 7123.1,
+      "latency_ms": 8190.0,
       "timings_ms": {
-        "dense": 18.9,
-        "generation": 7104.1,
-        "total": 7123.1
+        "dense": 14.7,
+        "generation": 8175.2,
+        "total": 8190.0
       }
     },
     {
@@ -442,11 +442,11 @@
       "cited": [],
       "refused": true,
       "answer": "Insufficient information: the indexed FIFA/IFAB documents do not contain enough detail to answer this question.",
-      "latency_ms": 6859.2,
+      "latency_ms": 6889.0,
       "timings_ms": {
-        "dense": 9.7,
-        "generation": 6849.5,
-        "total": 6859.2
+        "dense": 16.1,
+        "generation": 6872.9,
+        "total": 6889.0
       }
     },
     {
@@ -466,23 +466,19 @@
         "similarity": 0.4045,
         "rerank": null
       },
-      "cited": [
-        "Changes to the Laws of the Game 2026_27.pdf (p. 6)",
-        "Changes to the Laws of the Game 2026_27.pdf (p. 17)",
-        "Region_III_and_8v8_Tournament_Rules.pdf (p. 1)"
-      ],
-      "refused": false,
-      "answer": "The referee whistles, signals for the goal‑kick to be taken and then starts a visual five‑second countdown. If the ball has not been taken when the countdown expires, the restart is awarded to the opposing team【2】.",
-      "latency_ms": 7160.0,
+      "cited": [],
+      "refused": true,
+      "answer": "Insufficient information: the indexed FIFA/IFAB documents do not contain enough detail to answer this question.",
+      "latency_ms": 5070.7,
       "timings_ms": {
-        "dense": 15.8,
-        "generation": 7144.2,
-        "total": 7160.0
+        "dense": 29.6,
+        "generation": 5041.1,
+        "total": 5070.7
       },
       "rank": 1,
       "hit": true,
       "rr": 1.0,
-      "cited_expected": true,
+      "cited_expected": false,
       "fact_recall": 0.0
     },
     {
@@ -507,11 +503,11 @@
       ],
       "refused": false,
       "answer": "Yes. The rule states that a “team official” who touches the ball as it is leaving the field of play is penalised with an indirect free kick, and coaches are classified as team officials. [4]",
-      "latency_ms": 9204.8,
+      "latency_ms": 6330.3,
       "timings_ms": {
-        "dense": 22.3,
-        "generation": 9182.5,
-        "total": 9204.8
+        "dense": 23.2,
+        "generation": 6307.1,
+        "total": 6330.3
       },
       "rank": 1,
       "hit": true,

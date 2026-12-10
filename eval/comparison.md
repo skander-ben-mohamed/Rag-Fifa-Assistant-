@@ -7,9 +7,9 @@
 | :--- | ---: | ---: | ---: |
 | Retrieval Hit@4 | 100.0% | 100.0% | 0.0 pts |
 | MRR@4 | 1.000 | 0.958 | -0.042 |
-| Citation accuracy | 75.0% | 83.3% | +8.3 pts |
+| Citation accuracy | 66.7% | 83.3% | +16.7 pts |
 | Expected fact recall | 62.5% | 62.5% | 0.0 pts |
 | Out-of-scope refusal | 100.0% | 100.0% | 0.0 pts |
-| False refusals | 2 | 2 | 0 |
-| Avg latency (ms) | 4475 | 36215 | +31740 |
-| Median latency (ms) | 2443 | 2075 | -368 |
+| False refusals | 3 | 2 | -1 |
+| Avg latency (ms) | 4085 | 7422 | +3337 |
+| Median latency (ms) | 3567 | 8628 | +5061 |

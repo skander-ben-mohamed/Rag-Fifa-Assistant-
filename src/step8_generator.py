@@ -34,13 +34,14 @@ def get_client() -> Groq:
     return _client
 
 
-def chat(messages: list[dict], model: str = LLM_MODEL_NAME, max_tokens: int = 700,
+def chat(messages: list[dict], model: str = LLM_MODEL_NAME, max_tokens: int = 1500,
          temperature: float = LLM_TEMPERATURE) -> str:
     completion = get_client().chat.completions.create(
         model=model,
         messages=messages,
         temperature=temperature,
         max_completion_tokens=max_tokens,
+        reasoning_effort="low",
     )
     return (completion.choices[0].message.content or "").strip()
 
