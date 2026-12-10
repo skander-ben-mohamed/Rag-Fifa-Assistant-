@@ -1,61 +1,113 @@
+"""Step 8 - Answer generation with Groq, plus the source list shown to the user."""
 import os
+import re
+
 from dotenv import load_dotenv
 from groq import Groq
-from src.config import LLM_MODEL_NAME
+
+from src.config import (
+    LLM_MODEL_NAME,
+    LLM_TEMPERATURE,
+    MIN_DENSE_SIMILARITY,
+    MIN_RERANK_SCORE,
+    doc_label,
+)
+from src.step7_prompt_builder import INSUFFICIENT_MESSAGE, build_rewrite_messages
 
 load_dotenv()
 
-MIN_SIMILARITY_THRESHOLD = 0.22
+_CITATION = re.compile(r"\[(\d+(?:\s*[,;]\s*\d+)*)\]")
+_client: Groq | None = None
 
 
-def _extract_unique_sources(retrieved_chunks: list[dict]) -> list[str]:
-    """Return deduplicated 'filename (p. X)' source labels."""
-    seen = set()
-    sources = []
-    for chunk in retrieved_chunks:
-        label = f"{chunk['source']} (p. {chunk['page']})"
-        if label not in seen:
-            seen.add(label)
-            sources.append(label)
-    return sources
+class MissingApiKeyError(RuntimeError):
+    pass
 
 
-def generate_answer(
-    messages: list[dict],
-    retrieved_chunks: list[dict],
-    model: str = LLM_MODEL_NAME,
-) -> dict:
-    """Call Groq LLM to generate a grounded answer and return sources."""
-    # Guardrail: if even the best retrieved chunk is irrelevant, short-circuit cleanly
-    if not retrieved_chunks or retrieved_chunks[0]["similarity"] < MIN_SIMILARITY_THRESHOLD:
-        return {
-            "answer": (
-                "Insufficient information: none of the indexed FIFA/IFAB documents "
-                "contain relevant details to answer this question."
-            ),
-            "sources": [],
-            "insufficient_info": True,
-        }
+def get_client() -> Groq:
+    global _client
+    if _client is None:
+        api_key = os.getenv("GROQ_API_KEY")
+        if not api_key:
+            raise MissingApiKeyError("GROQ_API_KEY is not set. Copy .env.example to .env and add your key.")
+        _client = Groq(api_key=api_key)
+    return _client
 
-    api_key = os.getenv("GROQ_API_KEY")
-    if not api_key:
-        raise ValueError("Missing GROQ_API_KEY. Add it to your .env file.")
 
-    client = Groq(api_key=api_key)
-    completion = client.chat.completions.create(
+def chat(messages: list[dict], model: str = LLM_MODEL_NAME, max_tokens: int = 700,
+         temperature: float = LLM_TEMPERATURE) -> str:
+    completion = get_client().chat.completions.create(
         model=model,
         messages=messages,
-        temperature=0.1,  # Low temperature for faithful, factual RAG answers
-        max_completion_tokens=700,
+        temperature=temperature,
+        max_completion_tokens=max_tokens,
     )
+    return (completion.choices[0].message.content or "").strip()
 
-    answer_text = completion.choices[0].message.content.strip()
-    is_insufficient = "insufficient information" in answer_text.lower()
 
+def rewrite_query(question: str, chat_history: list[dict]) -> str:
+    """Turn a follow-up into a standalone question; no-op on the first turn."""
+    if not chat_history:
+        return question
+    rewritten = chat(build_rewrite_messages(question, chat_history), max_tokens=120, temperature=0.0)
+    rewritten = rewritten.strip().strip('"').splitlines()[0].strip() if rewritten else ""
+    return rewritten or question
+
+
+def is_context_relevant(chunks: list[dict]) -> bool:
+    """Cheap pre-check before spending an LLM call on clearly unrelated context."""
+    if not chunks:
+        return False
+    best = chunks[0]
+    if "rerank_score" in best:
+        return max(c["rerank_score"] for c in chunks) >= MIN_RERANK_SCORE
+    return best.get("similarity", 0.0) >= MIN_DENSE_SIMILARITY
+
+
+def cited_indices(answer: str, n_chunks: int) -> list[int]:
+    """Excerpt numbers the model actually cited, in order of first appearance."""
+    seen = []
+    for group in _CITATION.findall(answer):
+        for num in re.split(r"[,;]", group):
+            idx = int(num)
+            if 1 <= idx <= n_chunks and idx not in seen:
+                seen.append(idx)
+    return seen
+
+
+def build_citations(answer: str, chunks: list[dict]) -> list[dict]:
+    """Cited excerpts grouped by document page; all excerpts if the model cited none."""
+    indices = cited_indices(answer, len(chunks)) or list(range(1, len(chunks) + 1))
+    grouped: dict[tuple, dict] = {}
+    for idx in indices:
+        chunk = chunks[idx - 1]
+        key = (chunk["source"], chunk["page"])
+        entry = grouped.setdefault(key, {
+            "refs": [],
+            "source": chunk["source"],
+            "label": doc_label(chunk["source"]),
+            "page": chunk["page"],
+        })
+        entry["refs"].append(idx)
+    return list(grouped.values())
+
+
+def generate_answer(messages: list[dict], retrieved_chunks: list[dict],
+                    model: str = LLM_MODEL_NAME) -> dict:
+    """Call the LLM on the augmented prompt and attach the sources it used."""
+    if not is_context_relevant(retrieved_chunks):
+        return {"answer": INSUFFICIENT_MESSAGE, "citations": [], "sources": [],
+                "insufficient_info": True, "llm_called": False}
+
+    answer = chat(messages, model=model)
+    insufficient = "insufficient information" in answer.lower()
+    citations = [] if insufficient else build_citations(answer, retrieved_chunks)
     return {
-        "answer": answer_text,
-        "sources": [] if is_insufficient else _extract_unique_sources(retrieved_chunks),
-        "insufficient_info": is_insufficient,
+        "answer": answer,
+        "citations": citations,
+        "sources": [f"{c['source']} (p. {c['page']})" for c in citations],
+        "insufficient_info": insufficient,
+        "llm_called": True,
     }
 
 
@@ -65,8 +117,6 @@ if __name__ == "__main__":
 
     q = "What happens if the goalkeeper holds the ball for more than 8 seconds?"
     chunks = retrieve_chunks(q)
-    msgs = build_messages(q, chunks)
-    result = generate_answer(msgs, chunks)
-
+    result = generate_answer(build_messages(q, chunks), chunks)
     print("ANSWER:\n", result["answer"])
     print("\nSOURCES:", result["sources"])

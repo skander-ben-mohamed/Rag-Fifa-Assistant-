@@ -1,25 +1,30 @@
 from sentence_transformers import SentenceTransformer
+
 from src.config import EMBEDDING_MODEL_NAME
 
 _model: SentenceTransformer | None = None
 
 
 def get_embedding_model() -> SentenceTransformer:
-    """Lazy-load the SentenceTransformer model once in memory."""
+    """Load the bi-encoder once per process."""
     global _model
     if _model is None:
         _model = SentenceTransformer(EMBEDDING_MODEL_NAME)
     return _model
 
 
-def embed_texts(texts: list[str]) -> list[list[float]]:
-    """Convert a list of text strings into normalized embedding vectors."""
-    model = get_embedding_model()
-    vectors = model.encode(texts, normalize_embeddings=True)
+def embed_texts(texts: list[str], batch_size: int = 32) -> list[list[float]]:
+    """Encode texts into L2-normalised vectors (cosine similarity == dot product)."""
+    vectors = get_embedding_model().encode(
+        texts, batch_size=batch_size, normalize_embeddings=True, show_progress_bar=False
+    )
     return vectors.tolist()
 
 
+def embed_query(query: str) -> list[float]:
+    return embed_texts([query])[0]
+
+
 if __name__ == "__main__":
-    sample_vec = embed_texts(["What happens if the goalkeeper holds the ball too long?"])[0]
-    print(f"Embedding dimension: {len(sample_vec)}")
-    print(f"First 5 values: {sample_vec[:5]}")
+    vec = embed_query("What happens if the goalkeeper holds the ball too long?")
+    print(f"Embedding dimension: {len(vec)}")

@@ -1,5 +1,6 @@
 from langchain_text_splitters import RecursiveCharacterTextSplitter
-from src.config import CHUNK_SIZE, CHUNK_OVERLAP
+
+from src.config import CHUNK_OVERLAP, CHUNK_SIZE
 
 
 def chunk_pages(
@@ -7,7 +8,7 @@ def chunk_pages(
     chunk_size: int = CHUNK_SIZE,
     chunk_overlap: int = CHUNK_OVERLAP,
 ) -> list[dict]:
-    """Split extracted pages into overlapping chunks while preserving metadata."""
+    """Split each page into overlapping chunks; every chunk keeps its source and page."""
     splitter = RecursiveCharacterTextSplitter(
         chunk_size=chunk_size,
         chunk_overlap=chunk_overlap,
@@ -15,19 +16,17 @@ def chunk_pages(
     )
 
     chunks = []
-    for page_item in pages_data:
-        split_texts = splitter.split_text(page_item["text"])
-        for idx, chunk_text in enumerate(split_texts):
+    for page in pages_data:
+        for idx, text in enumerate(splitter.split_text(page["text"])):
             chunks.append({
-                "id": f"{page_item['source']}_p{page_item['page']}_c{idx}",
-                "text": chunk_text,
+                "id": f"{page['source']}_p{page['page']}_c{idx}",
+                "text": text,
                 "metadata": {
-                    "source": page_item["source"],
-                    "page": page_item["page"],
+                    "source": page["source"],
+                    "page": page["page"],
                     "chunk_index": idx,
                 },
             })
-
     return chunks
 
 
@@ -36,5 +35,5 @@ if __name__ == "__main__":
     from src.step2_parser import parse_pdfs
 
     chunks = chunk_pages(parse_pdfs(load_pdf_paths()))
-    print(f"Created {len(chunks)} total chunks.")
-    print("Sample chunk:", chunks[0])
+    print(f"Created {len(chunks)} chunks.")
+    print("Sample:", chunks[0])

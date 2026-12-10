@@ -1,7 +1,11 @@
-pymupdf
-langchain-text-splitters
-sentence-transformers
-chromadb
-groq
-streamlit
-python-dotenv
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch
+
+pymupdf>=1.24
+langchain-text-splitters>=0.3
+sentence-transformers>=3.0
+chromadb>=1.0
+rank-bm25>=0.2.2
+groq>=0.11
+streamlit>=1.50
+python-dotenv>=1.0

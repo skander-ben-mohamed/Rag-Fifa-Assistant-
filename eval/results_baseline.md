@@ -1,25 +1,32 @@
-# RAG Evaluation Report (baseline)
+# Evaluation - baseline
 
-## Summary Metrics
+12 answerable questions, 3 out-of-scope. Top-k = 4, LLM = `openai/gpt-oss-120b`.
+
 | Metric | Value |
-| :--- | :--- |
-| **Retrieval Hit Rate@4** | 100.0% (7/7) |
-| **Mean Reciprocal Rank (MRR@4)** | 0.929 |
-| **Expected Fact Recall** | 66.7% |
-| **Out-of-Scope Fallback Accuracy** | 100.0% (3/3) |
-| **False Refusals** | 2 |
-| **Average End-to-End Latency** | 2702.4 ms |
+| :--- | ---: |
+| Retrieval Hit@4 | 100.0% |
+| MRR@4 | 1.000 |
+| Citation accuracy | 75.0% |
+| Expected fact recall | 62.5% |
+| Out-of-scope refusal | 100.0% |
+| False refusals | 2 |
+| Avg latency (ms) | 4475 |
+| Median latency (ms) | 2443 |
 
-## Per-Question Results
-| ID | Category | Question | Expected | Top Retrieved | Refused? | Latency |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| Q01 | Single-Doc Rule | How many seconds is a goalkeeper allowed to control the... | 2025 | Changes to the Laws of the Game 2025_26.pdf (p.5) | No | 6252.4 ms |
-| Q02 | Single-Doc Rule | How does the referee visually count down the final seco... | 2025 | Changes to the Laws of the Game 2025_26.pdf (p.5) | No | 1249.7 ms |
-| Q03 | Single-Doc Rule | Under the captain-only approach guidelines, who is perm... | 2025 | Changes to the Laws of the Game 2025_26.pdf (p.3) | Yes | 1433.8 ms |
-| Q04 | Single-Doc Rule | What happens at a dropped ball restart if the ball was ... | 2025 | Changes to the Laws of the Game 2026_27.pdf (p.13) | No | 2022.2 ms |
-| Q08 | FIFA Regulations | What maternity and family-related leave protections wer... | 1887 | Circular Template - Circular 1887_Amendments to the Regulations on the Status and Transfer of Players_EN.pdf (p.1) | No | 1566.6 ms |
-| Q09 | FIFA Regulations | Can a club register a player outside the registration p... | 1887 | Circular Template - Circular 1887_Amendments to the Regulations on the Status and Transfer of Players_EN.pdf (p.1) | Yes | 1023.2 ms |
-| Q10 | Latest Law Changes | What changes were introduced in the 2026/27 Laws of the... | 2026 | Changes to the Laws of the Game 2026_27.pdf (p.20) | No | 2803.4 ms |
-| Q11 | Out-of-Scope Trap | Who won the 2022 FIFA World Cup final in Qatar and what... | N/A (Out-of-scope) | Region_III_and_8v8_Tournament_Rules.pdf (p.2) | Yes | 1503.6 ms |
-| Q12 | Out-of-Scope Trap | What is the maximum annual salary cap for clubs competi... | N/A (Out-of-scope) | Circular Template - Circular 1887_Amendments to the Regulations on the Status and Transfer of Players_EN.pdf (p.4) | Yes | 2251.1 ms |
-| Q13 | Out-of-Scope Trap | How many points are awarded for a win in basketball FIB... | N/A (Out-of-scope) | Region_III_and_8v8_Tournament_Rules.pdf (p.2) | Yes | 6918.4 ms |
+| ID | Category | Rank | Cited expected | Recall | Refused | Latency |
+| :--- | :--- | :---: | :---: | :---: | :---: | ---: |
+| Q01 | Single-Doc Rule | 1 | yes | 67% | no | 2443 ms |
+| Q02 | Single-Doc Rule | 1 | yes | 67% | no | 1115 ms |
+| Q03 | Single-Doc Rule | 1 | no | 0% | yes | 1616 ms |
+| Q04 | Single-Doc Rule | 1 | yes | 100% | no | 2208 ms |
+| Q05 | Single-Doc Rule | 1 | yes | 67% | no | 1813 ms |
+| Q06 | Tournament Rules | 1 | yes | 100% | no | 1172 ms |
+| Q07 | Tournament Rules | 1 | yes | 50% | no | 1263 ms |
+| Q08 | FIFA Regulations | 1 | yes | 100% | no | 3954 ms |
+| Q09 | FIFA Regulations | 1 | no | 0% | yes | 8626 ms |
+| Q10 | Latest Law Changes | 1 | yes | 100% | no | 1967 ms |
+| Q11 | Out-of-Scope Trap | - | - | - | yes | 10605 ms |
+| Q12 | Out-of-Scope Trap | - | - | - | yes | 7123 ms |
+| Q13 | Out-of-Scope Trap | - | - | - | yes | 6859 ms |
+| Q14 | Follow-up | 1 | yes | 0% | no | 7160 ms |
+| Q15 | Follow-up | 1 | no | 100% | no | 9205 ms |

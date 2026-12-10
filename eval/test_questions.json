@@ -5,7 +5,11 @@
     "is_answerable": true,
     "question": "How many seconds is a goalkeeper allowed to control the ball with their hands/arms before releasing it, and what is the restart if they exceed this limit?",
     "expected_source": "2025",
-    "expected_keywords": ["8", "seconds", "corner kick"]
+    "expected_keywords": [
+      "8",
+      "seconds",
+      "corner kick"
+    ]
   },
   {
     "id": "Q02",
@@ -13,7 +17,11 @@
     "is_answerable": true,
     "question": "How does the referee visually count down the final seconds of the goalkeeper's ball possession?",
     "expected_source": "2025",
-    "expected_keywords": ["5", "seconds", "hand"]
+    "expected_keywords": [
+      "5",
+      "seconds",
+      "hand"
+    ]
   },
   {
     "id": "Q03",
@@ -21,7 +29,10 @@
     "is_answerable": true,
     "question": "Under the captain-only approach guidelines, who is permitted to approach the referee to discuss key decisions?",
     "expected_source": "2025",
-    "expected_keywords": ["captain", "referee"]
+    "expected_keywords": [
+      "captain",
+      "referee"
+    ]
   },
   {
     "id": "Q04",
@@ -29,18 +40,58 @@
     "is_answerable": true,
     "question": "What happens at a dropped ball restart if the ball was outside the penalty area when play was stopped?",
     "expected_source": "2025",
-    "expected_keywords": ["dropped", "possession", "touch"]
+    "expected_keywords": [
+      "dropped",
+      "possession",
+      "touch"
+    ]
   },
-
-
-
+  {
+    "id": "Q05",
+    "category": "Single-Doc Rule",
+    "is_answerable": true,
+    "question": "Under the 2026/27 Laws, what happens when a team delays taking a throw-in and the referee's countdown runs out?",
+    "expected_source": "2026",
+    "expected_keywords": [
+      "five",
+      "throw-in",
+      "oppos"
+    ]
+  },
+  {
+    "id": "Q06",
+    "category": "Tournament Rules",
+    "is_answerable": true,
+    "question": "Are offside and slide tackling allowed in Region III 8v8 tournament play?",
+    "expected_source": "Region",
+    "expected_keywords": [
+      "offside",
+      "slide",
+      "indirect free kick"
+    ]
+  },
+  {
+    "id": "Q07",
+    "category": "Tournament Rules",
+    "is_answerable": true,
+    "question": "How many points does a team receive for a win in the 8v8 regional tournament bracket standings?",
+    "expected_source": "Region",
+    "expected_keywords": [
+      "6",
+      "shutout"
+    ]
+  },
   {
     "id": "Q08",
     "category": "FIFA Regulations",
     "is_answerable": true,
     "question": "What maternity and family-related leave protections were introduced for female coaches in FIFA Circular 1887?",
     "expected_source": "1887",
-    "expected_keywords": ["maternity", "coach", "leave"]
+    "expected_keywords": [
+      "maternity",
+      "coach",
+      "leave"
+    ]
   },
   {
     "id": "Q09",
@@ -48,7 +99,11 @@
     "is_answerable": true,
     "question": "Can a club register a player outside the registration period to temporarily replace a female player on maternity or family leave?",
     "expected_source": "1887",
-    "expected_keywords": ["register", "registration", "replace"]
+    "expected_keywords": [
+      "register",
+      "registration",
+      "replace"
+    ]
   },
   {
     "id": "Q10",
@@ -56,7 +111,10 @@
     "is_answerable": true,
     "question": "What changes were introduced in the 2026/27 Laws of the Game regarding VAR protocol or corner kicks?",
     "expected_source": "2026",
-    "expected_keywords": ["VAR", "corner"]
+    "expected_keywords": [
+      "VAR",
+      "corner"
+    ]
   },
   {
     "id": "Q11",
@@ -81,5 +139,45 @@
     "question": "How many points are awarded for a win in basketball FIBA tournaments?",
     "expected_source": null,
     "expected_keywords": []
+  },
+  {
+    "id": "Q14",
+    "category": "Follow-up",
+    "is_answerable": true,
+    "history": [
+      {
+        "role": "user",
+        "content": "What is the new countdown procedure for goal kicks in the 2026/27 Laws?"
+      },
+      {
+        "role": "assistant",
+        "content": "If a player unfairly delays a goal kick, the referee whistles and starts a visual five-second countdown with a raised hand [1]."
+      }
+    ],
+    "question": "And what is the restart if the time runs out?",
+    "expected_source": "2026",
+    "expected_keywords": [
+      "corner kick"
+    ]
+  },
+  {
+    "id": "Q15",
+    "category": "Follow-up",
+    "is_answerable": true,
+    "history": [
+      {
+        "role": "user",
+        "content": "What does FIFA Circular 1887 change for female players who become pregnant?"
+      },
+      {
+        "role": "assistant",
+        "content": "Circular 1887 strengthens maternity protections for female players, including paid leave and protection against contract termination [1]."
+      }
+    ],
+    "question": "Does that also apply to coaches?",
+    "expected_source": "1887",
+    "expected_keywords": [
+      "coach"
+    ]
   }
 ]
